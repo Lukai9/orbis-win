@@ -4,6 +4,8 @@
 
 <h1 align="center">orbis-win</h1>
 
+<p><strong>Archived (2026-12-02):</strong> The goal of having Wine available on PS4 as an app has been achieved. Further work is focused on <a href="https://github.com/jl-casella/OrbisDesk">OrbisDesk</a>, which is a better direction than continuing the PS4 porting work documented here. This repository remains available as an archive.</p>
+
 <p align="center">
   Run Windows PC games on a PS4 with GoldHEN.<br>
   <b>prospero-win's Wine, ported to Orbis OS and packaged as one app. No Linux, no dual boot.</b>
