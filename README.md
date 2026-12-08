@@ -8,6 +8,8 @@ Tested on a PS4 Pro with GoldHEN.
 
 Based on [orbis-win](https://github.com/plastikman/orbis-win) by plastikman. The original orbis-win README is in [ORIGINAL-README.md](ORIGINAL-README.md).
 
+**Why this build exists:** neither game runs at all on the official orbis-win release. Getting them to start took fixes for crashes, hangs and the controller (the fix packs). Even then, performance was terrible: Blacklist's gear screen ran at 14-16 FPS and gameplay in both games stayed under 20 FPS. This build makes both games start and run at around 30 FPS.
+
 > **Bring your own game.** Nothing from the games is included here: no game files, no installers, no DRM files. You need your own PC copy of the game.
 >
 > **Ubisoft Connect versions don't work at the moment.** They need the Ubisoft Connect client running alongside the game, and orbis-win can't yet run a second Windows program next to a game. Your copy has to be one that starts on its own, without Ubisoft Connect.
@@ -81,7 +83,9 @@ Start **orbis-win perf** and pick the game, or start the game's own app. On firs
 
 ## Results (PS4 Pro, Boost Mode)
 
-| Scene | Official orbis-win 0.0.8 | orbis-win perf |
+Without the fix packs, neither game starts on official orbis-win. The left column is official orbis-win 0.0.8 with the fix packs added.
+
+| Scene | Official orbis-win 0.0.8 + fix packs | orbis-win perf |
 |---|---|---|
 | Blacklist, gear-select screen | ~14-16 FPS | 27+ FPS |
 | Conviction / Blacklist, heavy gameplay | under 20 FPS | ~29-30 FPS |
