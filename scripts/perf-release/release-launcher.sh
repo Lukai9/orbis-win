@@ -6,12 +6,12 @@ OUTD=$1
 ROOT=~/owsrc/orbis-win; PW=$ROOT/prospero-win; OO=$ROOT/sdk/orbis-sdk-v1/sdk; CC=$ROOT/build/ps4-wine-sdk/bin/prospero-clang
 export OO_PS4_TOOLCHAIN=$OO PW_ORBIS_COMPAT=$HOME/owsrc/orbis-compat
 OLD=~/owsrc/pkgout/build/prx
-BID="GLDS10110-1.0.0-orbis-win-perf"
+BID="${BID:-GLDS10110-1.0.0-orbis-win-perf}"
 REL=(-DPW_NO_AUTOSTART -DPW_SEED_DEFAULTS -DPW_SEED_DIR="\"/app0/defaults\"" -DPW_ALLOW_WINE_LAA
      -DPW_UPDATE_URL="\"https://api.github.com/repos/${FORK_REPO:-Lukai9/orbis-win}/releases/latest\""
      -DPW_UPDATE_SITE="\"github.com/${FORK_REPO:-Lukai9/orbis-win}\""
      -DPW_UPDATE_AGENT="\"orbis-win-perf\""
-     -DPW_UPDATE_ASSET="\"IV0000-GLDS10110_00-GLDS101100000000.pkg\"")
+     -DPW_UPDATE_ASSET="\"${ASSET:-IV0000-GLDS10110_00-GLDS101100000000.pkg}\"" ${LAUNCHER_DEFS:-})
 INC=(-I"$PW" -I"$PW/include" -I"$PW/src" -I"$PW/native" -I"$ROOT/src/native" -include "$PW/native/ps5log/ps5log_ps5_net.h")
 COMMON=(-std=gnu11 -O2 -fPIC -DPW_RELEASE_VERSION="\"1.0.0\"" -DPW_BUILD_ID="\"$BID\"" -DPW_WINE64_WAIT_WATCHDOG=0 -DPW_WINE64_SERVER_DIRECT_OFF=0 -DPW_WINE64_HEAP_FLEXIBLE=0)
 rm -rf "$OUTD"; mkdir -p "$OUTD/obj"
