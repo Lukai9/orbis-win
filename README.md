@@ -1,3 +1,5 @@
+> **This is the orbis-win perf fork.** An unofficial performance build for *Splinter Cell: Conviction* and *Blacklist*: see [PERF-RELEASE.md](PERF-RELEASE.md) and the Releases page. Everything below is the original orbis-win README.
+
 <p align="center">
   <img src="assets/orbis-win-mark.svg" width="112" height="112" alt="orbis-win mark and home-screen icon: a cyan O and a white W">
 </p>
