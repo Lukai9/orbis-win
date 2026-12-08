@@ -106,7 +106,7 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
 
 ## Thanks
 
-Big thanks to [plastikman](https://github.com/plastikman) for creating [orbis-win](https://github.com/plastikman/orbis-win) and bringing Wine to the PS4. This build would not exist without that work. Further work on Wine for PS4 now happens in [OrbisDesk](https://github.com/jl-casella/OrbisDesk).
+Big thanks to [plastikman](https://github.com/plastikman) for creating [orbis-win](https://github.com/plastikman/orbis-win) and bringing Wine to the PS4. This build would not exist without that work. Thanks also to [mpereiraesaa](https://github.com/mpereiraesaa) for [prospero-win](https://github.com/mpereiraesaa/prospero-win), the PS5 Windows runtime that orbis-win is built on. Further work on Wine for PS4 now happens in [OrbisDesk](https://github.com/jl-casella/OrbisDesk).
 
 Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/doitsujin/dxvk) and [Mesa](https://www.mesa3d.org/) projects.
 
