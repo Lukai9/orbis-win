@@ -73,11 +73,20 @@ void *__emutls_get_address( __emutls_control *control )
     if ((object = pthread_getspecific( key ))) return object;
 
     align = control->align < sizeof(void *) ? sizeof(void *) : control->align;
+#ifdef PW_EMUTLS_TRACE
     (void)sceKernelAvailableFlexibleMemorySize(&flexible_before);
+#endif
     if (posix_memalign( &object, align, control->size ) || !object) return NULL;
+#ifdef PW_EMUTLS_TRACE
+    /* ⚠ off by default: a log line is an open/write/close on /data plus a
+     * debug-out per object per thread, which made every new WoW64 thread
+     * wait 36-200 ms in BTCpuThreadInit (Blacklist, 2026-12-11). */
     (void)sceKernelAvailableFlexibleMemorySize(&flexible_after);
     pw_wow_log("wowprospero memory: emutls object=%p bytes=%zu flexible_before=%zuK flexible_after=%zuK\n",
                object, control->size, flexible_before >> 10, flexible_after >> 10);
+#else
+    (void)flexible_before; (void)flexible_after;
+#endif
     if (control->value) memcpy( object, control->value, control->size );
     else memset( object, 0, control->size );
     if (pthread_setspecific( key, object ))
