@@ -13,11 +13,16 @@ REL=(-DPW_NO_AUTOSTART -DPW_SEED_DEFAULTS -DPW_SEED_DIR="\"/app0/defaults\"" -DP
      -DPW_UPDATE_AGENT="\"orbis-win-perf\""
      -DPW_UPDATE_ASSET="\"${ASSET:-IV0000-GLDS10110_00-GLDS101100000000.pkg}\"" ${LAUNCHER_DEFS:-})
 INC=(-I"$PW" -I"$PW/include" -I"$PW/src" -I"$PW/native" -I"$ROOT/src/native" -include "$PW/native/ps5log/ps5log_ps5_net.h")
-COMMON=(-std=gnu11 -O2 -fPIC -DPW_RELEASE_VERSION="\"1.0.0\"" -DPW_BUILD_ID="\"$BID\"" -DPW_WINE64_WAIT_WATCHDOG=0 -DPW_WINE64_SERVER_DIRECT_OFF=0 -DPW_WINE64_HEAP_FLEXIBLE=0)
+COMMON=(-std=gnu11 -O2 -fPIC -DPW_RELEASE_VERSION="\"${VER:-1.0.0}\"" -DPW_BUILD_ID="\"$BID\"" -DPW_WINE64_WAIT_WATCHDOG=0 -DPW_WINE64_SERVER_DIRECT_OFF=0 -DPW_WINE64_HEAP_FLEXIBLE=0)
 rm -rf "$OUTD"; mkdir -p "$OUTD/obj"
 cp ~/owsrc/pkgout/app-obj/*.o "$OUTD/obj/"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/native/pw_update_ps4.c" -o "$OUTD/obj/native_pw_update_ps4.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_profile.c" -o "$OUTD/obj/src_pw_game_profile.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_add_game.c" -o "$OUTD/obj/src_pw_add_game.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_tile.c" -o "$OUTD/obj/src_pw_tile.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_fixes.c" -o "$OUTD/obj/src_pw_game_fixes.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_tile_art.c" -o "$OUTD/obj/src_pw_tile_art.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/native/pw_tile_ps4.c" -o "$OUTD/obj/native_pw_tile_ps4.o"
 "$CC" "${COMMON[@]}" -DPW_RELOCATABLE_WINE "${REL[@]}" "${INC[@]}" -c "$PW/native/wine64_main.c" -o "$OUTD/native_wine64_main_reloc.o"
 OBJS=(); for o in "$OUTD"/obj/*.o; do b=${o##*/}; [[ $b == pw_wine_prx.o || $b == native_wine64_main.o ]] && continue; OBJS+=("$o"); done
 PAD=()
