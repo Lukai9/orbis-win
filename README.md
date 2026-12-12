@@ -1,6 +1,6 @@
 # orbis-win perf
 
-An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4 that runs *Splinter Cell: Conviction* and *Splinter Cell: Blacklist* (PC versions) at about 30 FPS. It installs as its own apps, next to the official orbis-win.
+An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4. It runs Windows PC games from a plain game folder. You add a game in the app, pick its program and press Play. *Splinter Cell: Conviction* and *Splinter Cell: Blacklist* run at about 30 FPS, and *Splinter Cell* (2002) runs too. It installs as its own app, next to the official orbis-win.
 
 Tested on a PS4 Pro with GoldHEN.
 
@@ -8,7 +8,7 @@ Tested on a PS4 Pro with GoldHEN.
 
 Based on [orbis-win](https://github.com/plastikman/orbis-win) by plastikman. The original orbis-win README is in [ORIGINAL-README.md](ORIGINAL-README.md).
 
-**Why this build exists:** neither game runs at all on the official orbis-win release. Getting them to start took fixes for crashes, hangs and the controller (the fix packs). Even then, performance was terrible: Blacklist's gear screen ran at 14-16 FPS and gameplay in both games stayed under 20 FPS. This build makes both games start and run at around 30 FPS.
+**Why this build exists:** neither Conviction nor Blacklist runs at all on the official orbis-win release. Getting them to start took fixes for crashes, hangs and the controller. Even then, performance was terrible: Blacklist's gear screen ran at 14-16 FPS and gameplay in both games stayed under 20 FPS. This build makes both games start and run at around 30 FPS. Since 1.1.0 it also sets games up by itself: no Linux PC, no prefix to build, no fix files to copy.
 
 > **Bring your own game.** Nothing from the games is included here: no game files, no installers, no DRM files. You need your own PC copy of the game.
 >
@@ -17,69 +17,78 @@ Based on [orbis-win](https://github.com/plastikman/orbis-win) by plastikman. The
 ## What you need
 
 - A PS4 with [GoldHEN](https://github.com/GoldHEN/GoldHEN), with its FTP server on. Turn on Boost Mode (Settings > System).
-- A **Linux PC or virtual machine**, once per game, to make the game's Wine prefix (see step 2).
-- Your own PC copy of the game.
-- For Blacklist: `d3dx9_43.dll` and `d3dcompiler_43.dll` from Microsoft's DirectX runtime. They come with the game's DirectX redistributable and aren't included here.
+- Your own PC copy of the game, installed on a PC so you can copy its folder.
+- For Blacklist: `d3dx9_43.dll` and `d3dcompiler_43.dll` from Microsoft's DirectX runtime in the game's `src/SYSTEM` folder. They come with the game's DirectX redistributable and aren't included here.
 
-## Downloads
+## Download
 
-From the [Releases](https://github.com/Lukai9/orbis-win/releases) page. Pick the app(s) you want; you can install any combination:
+One file from the [Releases](https://github.com/Lukai9/orbis-win/releases) page:
 
-| File | App on the PS4 | What it does |
-|---|---|---|
-| `IV0000-GLDS10110_00-GLDS101100000000.pkg` | **orbis-win perf** | The full app: a menu with all your games. |
-| `IV0000-GLDS10102_00-GLDS101020000000.pkg` | **Tom Clancy's Splinter Cell: Conviction** | Starts Conviction directly, with its own icon, background and loading screen. |
-| `IV0000-GLDS10101_00-GLDS101010000000.pkg` | **Tom Clancy's Splinter Cell: Blacklist** | Starts Blacklist directly, with its own icon, background and loading screen. |
-| `orbis-win-perf-fixes.zip` | | The game fix files (needed for both games). |
+| File | App on the PS4 |
+|---|---|
+| `IV0000-GLDS10110_00-GLDS101100000000.pkg` | **orbis-win perf** |
 
-Each app is about 520 MB, because every PS4 app carries its own copy of Wine. All of them share the same games and settings in `/data/prospero-win`.
+The separate Conviction and Blacklist apps and the fix zip from 1.0.x aren't needed anymore. Add game and Home screen tiles replace them.
 
-## Setup, step by step
+## Setup
 
 ### Step 1: Install the app
 
-Copy the `.pkg` file(s) you chose to the PS4 and install them with GoldHEN's Package Installer.
+Copy the `.pkg` to the PS4 and install it with GoldHEN's Package Installer. Updating from 1.0.x? Just install over it. Your games and saves in `/data` stay where they are.
 
-### Step 2: Make the game's prefix on a Linux PC
+### Step 2: Copy the game folder
 
-A Wine *prefix* is a small Windows installation for one game. The PS4 can't create one itself, because that needs Wine's setup program (`wineboot`), and the PS4 app can't start other programs. So you make the prefix on a Linux PC or VM, put the game into it there, and then copy the whole prefix to the PS4. **Copying only the game folder to the PS4 is not enough.**
+Copy the game's whole folder from your PC to `/data/WindowsGames/` on the PS4 over FTP (GoldHEN FTP, port 2121). Copy the game's own folder, not the store's folder above it. For example:
 
-Follow orbis-win's guide: **[Make the game's prefix on a PC](https://github.com/plastikman/orbis-win/blob/main/docs/INSTALLING-GAMES.md#step-2-make-the-games-prefix-on-a-pc)**. A prefix made for the official orbis-win works with orbis-win perf.
-
-Use these names and paths, so the app finds the game without editing anything:
-
-| Game | Prefix name | Put the game inside the prefix so that this file exists |
+| Game | On your PC (example) | On the PS4 |
 |---|---|---|
-| Conviction | `sc-conviction` | `drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/games/Splinter Cell Conviction/src/system/Conviction_game.exe` |
-| Blacklist | `sc-blacklist` | `drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/games/Splinter Cell - Blacklist/src/SYSTEM/Blacklist_game.exe` |
+| Splinter Cell (GOG) | `C:\GOG Games\Tom Clancys Splinter Cell` | `/data/WindowsGames/Tom Clancys Splinter Cell` |
+| Conviction | `...\games\Splinter Cell Conviction` | `/data/WindowsGames/Splinter Cell Conviction` |
+| Blacklist | `...\games\Splinter Cell - Blacklist` | `/data/WindowsGames/Splinter Cell - Blacklist` |
 
-The names must match exactly, including spaces and capitals.
+Inside Windows, this folder shows up as `C:\Games`.
 
-### Step 3: Add the fix files
+### Step 3: Add the game
 
-Unzip `orbis-win-perf-fixes.zip`. Copy everything from the game's fix folder (except `README.md` and `source`) into the folder that holds the game's exe, inside the prefix:
-- Conviction: `SC-Conviction-orbis-win-fix/` into `.../Splinter Cell Conviction/src/system/`
-- Blacklist: `SC-Blacklist-orbis-win-fix/` into `.../Splinter Cell - Blacklist/src/SYSTEM/` (and add the two DirectX files there)
+Start **orbis-win perf** and choose **Add game**:
 
-It's easiest to do this on the PC, before step 4.
+1. Pick the game's folder.
+2. Pick the program. The most likely one is at the top; installers and uninstallers are at the bottom.
+3. Choose the settings and confirm.
 
-### Step 4: Copy the prefix to the PS4
+The app writes the game's profile and sets up its Windows prefix from a template. You don't need a Linux PC for this anymore.
 
-Copy the whole prefix folder over FTP (GoldHEN FTP, port 2121) to:
-- Conviction: `/data/prospero-win/prefixes/sc-conviction/`
-- Blacklist: `/data/prospero-win/prefixes/sc-blacklist/`
+**Known games get a tuned preset automatically,** with their controls, settings and fixes:
 
-The folder must contain `drive_c`, `system.reg`, `user.reg` and the rest of the prefix. orbis-win's guide shows how: [Copy the prefix to the console](https://github.com/plastikman/orbis-win/blob/main/docs/INSTALLING-GAMES.md#step-3-copy-the-prefix-and-profile-to-the-console). You can skip the profile part of it: these apps write the game profiles themselves.
+| Program | Game |
+|---|---|
+| `SplinterCell.exe` | Splinter Cell (2002) |
+| `Conviction_game.exe` | Splinter Cell: Conviction |
+| `Blacklist_game.exe` | Splinter Cell: Blacklist |
 
-### Step 5: Play
+Every other game gets the same performance defaults the Splinter Cells use: DXVK, async rendering and the native 32-bit CPU path.
 
-Start **orbis-win perf** and pick the game, or start the game's own app. On first start, the app writes its settings and the game profiles to `/data/prospero-win`. Files that already exist there are never overwritten. The first start of a game takes longer.
+**Fixes switch:** for known games the app puts tested DLLs next to the game's program, and keeps your originals as `*.orbis-win-backup`. Turn the switch off to put your originals back.
 
-**If the game doesn't show up or doesn't start:** the logs in `/data/prospero-win/logs/` say why. See orbis-win's [Troubleshooting](https://github.com/plastikman/orbis-win/blob/main/docs/INSTALLING-GAMES.md#troubleshooting).
+### Step 4: Play
+
+Pick the game and press Play. The first start of a game takes longer.
+
+**Home screen tiles:** you can put any added game on the PS4 Home screen as its own tile, with Steam artwork and a loading screen, and start it from there. A small tile helper does the setup. You can remove it in Settings.
+
+**If a game doesn't start:** in Settings, turn the log on and type your PC's address as the log server, or look in `/data/prospero-win/logs/`. See orbis-win's [Troubleshooting](https://github.com/plastikman/orbis-win/blob/main/docs/INSTALLING-GAMES.md#troubleshooting).
 
 ## Game notes
 
-- The **controller** works as an Xbox 360 pad. The touchpad moves the mouse, and R3 is the right mouse button.
+- **Splinter Cell (2002):** the PC game has no gamepad support, so the controller sends its keyboard and mouse keys:
+  - Left stick moves; right stick looks. In menus the right stick moves the pointer and R2 clicks.
+  - R2 fire, L2 alt fire.
+  - Cross interact, Triangle jump, Circle crouch, Square reload.
+  - L1 back to wall, R1 quick inventory, R3 scope, L3 rate of fire.
+  - D-pad up/down walk faster/slower, d-pad left/right gadgets.
+  - Options inventory and menu, Create quicksave.
+- **Conviction and Blacklist:** the controller works as an Xbox 360 pad. The touchpad moves the mouse, and R3 is the right mouse button.
+- **Conviction** starts with keyboard and mouse. Open the game's settings once with the touchpad as a mouse and switch to the controller. If the game freezes at that moment, restart it and switch again.
 
 ## Results (PS4 Pro, Boost Mode)
 
@@ -101,8 +110,8 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
 
 - **Vulkan calls are batched and replayed on a separate thread** (`PW_VK_ASYNC=1` in the profiles), with cheaper paths in winevulkan, ntdll and libvulkan for 32-bit games.
 - **Adaptive flip:** vsync when a frame is ready in time, otherwise flip immediately, so there's no hard 30 FPS cap.
-- **Launcher:** first-start setup (settings, profiles, loading screens), per-game apps, the `WINE_LARGE_ADDRESS_AWARE` profile setting (Conviction's 4 GB mode without patching the exe), and the update check points at this fork.
-- **Game fix packs:** per-game proxy DLL with crash, controller and hang fixes; tuned DXVK 2.6.2; see each folder's README for details.
+- **Launcher:** Add game (template prefix, presets per known game, the Fixes switch), Home screen tiles with Steam art, the `WINE_LARGE_ADDRESS_AWARE` profile setting (Conviction's 4 GB mode without patching the exe), mouse wheel bindings, and the update check points at this fork.
+- **Game fixes** (built into the app): per-game proxy DLL with crash, controller and hang fixes for Conviction and Blacklist, and a tuned DXVK 2.6.2. Splinter Cell (2002) uses DXVK's Direct3D 8.
 
 ## Thanks
 
@@ -112,6 +121,6 @@ Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/do
 
 ## Source and license
 
-orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release). The fix packs include their own source.
+orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release) (presets in [src/perf-release](src/perf-release)). Third-party licences are listed in `THIRD-PARTY-NOTICES.txt` in the package.
 
 This is not an official orbis-win release. Please report problems here, not to the orbis-win developers.
