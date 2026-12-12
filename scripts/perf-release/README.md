@@ -8,3 +8,13 @@ How the orbis-win perf packages (GLDS10110, and the per-game GLDS10101 Blacklist
 4. `shortcut-release.sh <title-id> "<title>" <profile-id> <version>`: a per-game package. Relinks the launcher with `PW_FIXED_PROFILE` (starts that profile directly) and `PW_SEED_SPLASH` (copies the loading screen to `/data/prospero-win/splash` on first start), cleans the path the same way, and packs it with only that game's profile. The per-game artwork (icon, backgrounds, loading screen) is not in this repository.
 
 The scripts use the maintainer layout under `~/owsrc`; adjust the paths at the top for another machine.
+
+## 1.1.0
+
+`release-110.sh` builds the released 1.1.0 package. Over the Add game build it adds:
+
+- `src/perf-release/defaults/presets/`: the shipped presets (Blacklist, Conviction, Splinter Cell), read by Add game from `/app0/defaults/presets`.
+- the Splinter Cell fix: DXVK 2.6.2's x32 `d3d8.dll` plus its licence in `~/owsrc/addgame-fixes/sc1` (`files.txt` lists `d3d8.dll`).
+- `ws2_32.prx` and `wowprospero.prx` rebuilt without the emutls logging; ws2_32 with the build path replaced the way `scrub-paths.sh` does it.
+- `THIRD-PARTY-NOTICES.txt` and `licenses/` (LGPL-2.1, MIT).
+- `release-launcher.sh` now also recompiles `pw_game_card.c` and `pw_wine_display.c`, and makes the quiet Wine log (`-all,err+all`) the default.

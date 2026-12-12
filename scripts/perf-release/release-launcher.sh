@@ -7,7 +7,7 @@ ROOT=~/owsrc/orbis-win; PW=$ROOT/prospero-win; OO=$ROOT/sdk/orbis-sdk-v1/sdk; CC
 export OO_PS4_TOOLCHAIN=$OO PW_ORBIS_COMPAT=$HOME/owsrc/orbis-compat
 OLD=~/owsrc/pkgout/build/prx
 BID="${BID:-GLDS10110-1.0.0-orbis-win-perf}"
-REL=(-DPW_NO_AUTOSTART -DPW_SEED_DEFAULTS -DPW_SEED_DIR="\"/app0/defaults\"" -DPW_ALLOW_WINE_LAA
+REL=(-DPW_NO_AUTOSTART -DPW_SEED_DEFAULTS -DPW_SEED_DIR="\"/app0/defaults\"" -DPW_ALLOW_WINE_LAA -DPW_WINE64_DEBUG="\"-all,err+all\""
      -DPW_UPDATE_URL="\"https://api.github.com/repos/${FORK_REPO:-Lukai9/orbis-win}/releases/latest\""
      -DPW_UPDATE_SITE="\"github.com/${FORK_REPO:-Lukai9/orbis-win}\""
      -DPW_UPDATE_AGENT="\"orbis-win-perf\""
@@ -23,6 +23,8 @@ cp ~/owsrc/pkgout/app-obj/*.o "$OUTD/obj/"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_fixes.c" -o "$OUTD/obj/src_pw_game_fixes.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_tile_art.c" -o "$OUTD/obj/src_pw_tile_art.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/native/pw_tile_ps4.c" -o "$OUTD/obj/native_pw_tile_ps4.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_card.c" -o "$OUTD/obj/src_pw_game_card.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/native/pw_wine_display.c" -o "$OUTD/obj/native_pw_wine_display.o"
 "$CC" "${COMMON[@]}" -DPW_RELOCATABLE_WINE "${REL[@]}" "${INC[@]}" -c "$PW/native/wine64_main.c" -o "$OUTD/native_wine64_main_reloc.o"
 OBJS=(); for o in "$OUTD"/obj/*.o; do b=${o##*/}; [[ $b == pw_wine_prx.o || $b == native_wine64_main.o ]] && continue; OBJS+=("$o"); done
 PAD=()

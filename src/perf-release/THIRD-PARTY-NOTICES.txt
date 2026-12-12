@@ -1,0 +1,26 @@
+orbis-win 1.1.0 - third-party software
+
+This package contains software by other projects, each under its own license.
+Source code for orbis-win and its modified Wine: https://github.com/Lukai9/orbis-win
+
+Wine (win/wine, sce_module/*.prx Wine modules)
+  Copyright (c) 1993-2026 the Wine project authors.
+  GNU Lesser General Public License 2.1 or later: licenses/LGPL-2.1.txt.
+  The modified source is in the repository above.
+
+DXVK 2.6.2 (defaults/dxvk, defaults/fixes/*/d3d*.dll)
+  Copyright (c) 2017-2025 Philip Rebohle and contributors.
+  zlib/libpng license: defaults/dxvk/LICENSE.
+
+Mesa (RADV, Zink: win/mesa-zink, Vulkan driver)
+  Copyright (c) the Mesa authors. MIT license: win/mesa-zink/LICENSES/mesa
+  and licenses/MIT.txt.
+
+LLVM / llvm-mingw runtime libraries (win/mesa-zink)
+  Apache License 2.0 with LLVM exceptions: win/mesa-zink/LICENSES/llvm-mingw.
+
+orbis-win launcher, tile forwarder and tile helper
+  LGPL 2.1 or later, as the repository above; parts MIT (licenses/MIT.txt).
+
+No game files and no Microsoft redistributables are included. Games are
+supplied by the player.
