@@ -27,8 +27,9 @@ for g in sc-blacklist sc-conviction; do mkdir -p $S/defaults/tile-art/$g; cp ~/o
 mkdir -p $S/licenses && cp $RS/THIRD-PARTY-NOTICES.txt $S/THIRD-PARTY-NOTICES.txt && cp $ROOT/LICENSE $S/licenses/LGPL-2.1.txt && cp $ROOT/LICENSES/MIT.txt $S/licenses/MIT.txt
 echo "--- leak scan"
 grep -rlaF "$HOME/" $S | sed "s/^/PATH LEAK: /" || true
-grep -rlai -e 'lukaivan' -e 'protonmail' -e '192\.168\.31' -e 'DESKTOP-' $S | sed "s/^/PII: /" || true
-grep -rlaw 'luka' $S | sed "s/^/WORD luka: /" || true
+LP=${LEAK_PATTERNS:-$HOME/.config/orbis-win/leak-patterns.txt}
+[ -f "$LP" ] && { grep -rlai -f "$LP" $S | sed "s/^/PII: /" || true; } || echo "no $LP: personal-data scan skipped"
+grep -rlaw "$(id -un)" $S | sed "s/^/WORD user name: /" || true
 grep -rlaF 'Lukai9' $S | sed "s/^/Lukai9 (update URL expected): /" || true
 echo "--- modules"; sha256sum $S/sce_module/{ws2_32,wowprospero,relocated_wine_app,ntdll,winevulkan}.prx 2>/dev/null | cut -c1-12,65-
 ls $S/defaults $S/defaults/presets $S/defaults/fixes
