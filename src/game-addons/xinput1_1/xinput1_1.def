@@ -1,0 +1,7 @@
+LIBRARY xinput1_1.dll
+EXPORTS
+XInputEnable=xinput1_3.XInputEnable @5
+XInputGetCapabilities=xinput1_3.XInputGetCapabilities @4
+XInputGetDSoundAudioDeviceGuids=xinput1_3.XInputGetDSoundAudioDeviceGuids @6
+XInputGetState=xinput1_3.XInputGetState @2
+XInputSetState=xinput1_3.XInputSetState @3

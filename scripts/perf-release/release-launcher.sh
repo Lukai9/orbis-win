@@ -21,6 +21,10 @@ cp ~/owsrc/pkgout/app-obj/*.o "$OUTD/obj/"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_add_game.c" -o "$OUTD/obj/src_pw_add_game.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_tile.c" -o "$OUTD/obj/src_pw_tile.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_fixes.c" -o "$OUTD/obj/src_pw_game_fixes.o"
+"$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_redist.c" -o "$OUTD/obj/src_pw_redist.o"
+for m in system cabd mszipd lzxd qtmd; do   # libmspack (LGPL 2.1), the cabinet reader for pw_redist.c
+  "$CC" -std=gnu11 -O2 -fPIC -w -I"$PW/third_party/libmspack" -c "$PW/third_party/libmspack/$m.c" -o "$OUTD/obj/mspack_$m.o"
+done
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_tile_art.c" -o "$OUTD/obj/src_pw_tile_art.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/native/pw_tile_ps4.c" -o "$OUTD/obj/native_pw_tile_ps4.o"
 "$CC" "${COMMON[@]}" "${REL[@]}" "${INC[@]}" -c "$PW/src/pw_game_card.c" -o "$OUTD/obj/src_pw_game_card.o"

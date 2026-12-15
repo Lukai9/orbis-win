@@ -1,4 +1,4 @@
-orbis-win 1.1.0 - third-party software
+orbis-win 1.2.0 - third-party software
 
 This package contains software by other projects, each under its own license.
 Source code for orbis-win and its modified Wine: https://github.com/Lukai9/orbis-win
@@ -21,6 +21,43 @@ LLVM / llvm-mingw runtime libraries (win/mesa-zink)
 
 orbis-win launcher, tile forwarder and tile helper
   LGPL 2.1 or later, as the repository above; parts MIT (licenses/MIT.txt).
+
+libmspack (in the launcher: reads the DirectX cabinets a game ships)
+  Copyright (c) 2003-2023 Stuart Caie and contributors. GNU Lesser General Public
+  License 2.1: licenses/LGPL-2.1.txt. Source: https://github.com/kyz/libmspack
+  (prospero-win/third_party/libmspack in the repository above).
+
+orbis-win game add-ons: orbispad (defaults/fixes/sc-*/dinput8.dll + orbispad.ini
+for Pandora Tomorrow, Chaos Theory, Double Agent), the Blacklist proxy
+(defaults/fixes/sc-blacklist/dinput8.dll), xinput1_1.dll (Double Agent)
+  LGPL 2.1 or later. Source: src/game-addons in the repository above.
+
+Ubisoft launcher stand-ins (defaults/ubisoft/uplay_r1.dll,
+defaults/ubisoft/ubiorbitapi_r2.dll, defaults/fixes/sc-pandora-tomorrow/upc_r2_loader.dll)
+  Derived from OrbisDesk's offline Ubisoft stand-ins (https://github.com/jl-casella/OrbisDesk).
+  GNU General Public License 3.0 or later: licenses/GPL-3.0.txt; one part MIT:
+  licenses/OrbisDesk-AC2-Orbit-MIT.txt.
+  Source: src/game-addons/ubisoft-standins in the repository above.
+
+Splinter Cell Pandora Tomorrow / Chaos Theory / Double Agent WidescreenFix
+(defaults/fixes/sc-*/scripts/*.WidescreenFix.asi and .ini, and Pandora
+Tomorrow's update/ folder)
+  Copyright (c) ThirteenAG and contributors. GNU General Public License 3.0:
+  licenses/GPL-3.0.txt. Source: https://github.com/ThirteenAG/WidescreenFixesPack
+  (builds 25.09.2026, 14.08.2026 and 18.08.2026). The .ini files are changed for
+  1920x1080 and, for Pandora Tomorrow, orbis-win's pad layout. Pandora
+  Tomorrow's update/ files are the WidescreenFix's modified game interface files.
+
+Ultimate ASI Loader 9.7.4 (defaults/fixes/sc-*/msacm32.dll and msvfw32.dll)
+  Copyright (c) 2023 ThirteenAG. MIT license: licenses/Ultimate-ASI-Loader-MIT.txt.
+  Source: https://github.com/ThirteenAG/Ultimate-ASI-Loader
+
+DSOAL and OpenAL Soft 1.25.2 (defaults/fixes/sc-double-agent/dsound.dll and
+dsoal-aldrv.dll)
+  Copyright (c) Chris Robinson and contributors. GNU Lesser General Public License
+  2.1 or later (DSOAL: licenses/LGPL-2.1.txt) and GNU Library General Public
+  License 2 or later (OpenAL Soft: licenses/LGPL-2.0-OpenAL-Soft.txt).
+  Source: https://github.com/kcat/dsoal and https://github.com/kcat/openal-soft
 
 No game files and no Microsoft redistributables are included. Games are
 supplied by the player.

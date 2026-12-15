@@ -1,6 +1,6 @@
 # orbis-win perf
 
-An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4. It runs Windows PC games from a plain game folder. You add a game in the app, pick its program and press Play. *Splinter Cell: Conviction* and *Splinter Cell: Blacklist* run at about 30 FPS, and *Splinter Cell* (2002) runs too. It installs as its own app, next to the official orbis-win.
+An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4. It runs Windows PC games from a plain game folder. You add a game in the app, pick its program and press Play. Since 1.2.0 all six PC Splinter Cells run: *Splinter Cell*, *Pandora Tomorrow*, *Chaos Theory*, *Double Agent*, *Conviction* and *Blacklist*, including the Ubisoft Connect versions. It installs as its own app, next to the official orbis-win.
 
 Tested on a PS4 Pro with GoldHEN.
 
@@ -10,15 +10,14 @@ Based on [orbis-win](https://github.com/plastikman/orbis-win) by plastikman. The
 
 **Why this build exists:** neither Conviction nor Blacklist runs at all on the official orbis-win release. Getting them to start took fixes for crashes, hangs and the controller. Even then, performance was terrible: Blacklist's gear screen ran at 14-16 FPS and gameplay in both games stayed under 20 FPS. This build makes both games start and run at around 30 FPS. Since 1.1.0 it also sets games up by itself: no Linux PC, no prefix to build, no fix files to copy.
 
-> **Bring your own game.** Nothing from the games is included here: no game files, no installers, no DRM files. You need your own PC copy of the game.
+> **Bring your own game.** Nothing from the games is included here: no game files, no installers. You need your own PC copy of the game.
 >
-> **Ubisoft Connect versions don't work at the moment.** They need the Ubisoft Connect client running alongside the game, and orbis-win can't yet run a second Windows program next to a game. Your copy has to be one that starts on its own, without Ubisoft Connect.
+> **Ubisoft Connect versions work** without the Ubisoft Connect client: the app puts offline stand-ins for Ubisoft's launcher libraries in place, and savegames are kept on the console. Games bought on Epic that install through Ubisoft Connect are the same copies (tested with Pandora Tomorrow). Steam versions haven't been tested yet.
 
 ## What you need
 
 - A PS4 with [GoldHEN](https://github.com/GoldHEN/GoldHEN), with its FTP server on. Turn on Boost Mode (Settings > System).
 - Your own PC copy of the game, installed on a PC so you can copy its folder.
-- For Blacklist: `d3dx9_43.dll` and `d3dcompiler_43.dll` from Microsoft's DirectX runtime in the game's `src/SYSTEM` folder. They come with the game's DirectX redistributable and aren't included here.
 
 ## Download
 
@@ -28,25 +27,26 @@ One file from the [Releases](https://github.com/Lukai9/orbis-win/releases) page:
 |---|---|
 | `IV0000-GLDS10110_00-GLDS101100000000.pkg` | **orbis-win perf** |
 
-The separate Conviction and Blacklist apps and the fix zip from 1.0.x aren't needed anymore. Add game and Home screen tiles replace them.
-
 ## Setup
 
 ### Step 1: Install the app
 
-Copy the `.pkg` to the PS4 and install it with GoldHEN's Package Installer. Updating from 1.0.x? Just install over it. Your games and saves in `/data` stay where they are.
+Copy the `.pkg` to the PS4 and install it with GoldHEN's Package Installer. Updating from 1.0.x or 1.1.x? Just install over it. Your games and saves in `/data` stay where they are.
 
 ### Step 2: Copy the game folder
 
-Copy the game's whole folder from your PC to `/data/WindowsGames/` on the PS4 over FTP (GoldHEN FTP, port 2121). Copy the game's own folder, not the store's folder above it. For example:
+Copy the game's **whole** folder from your PC to `/data/WindowsGames/` on the PS4 over FTP (GoldHEN FTP, port 2121). Copy the game's own folder, not the store's folder above it, and leave nothing out: Blacklist, for example, needs its `redist` folder. For Ubisoft Connect the folders are in `C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\games\`:
 
-| Game | On your PC (example) | On the PS4 |
+| Game | On your PC (Ubisoft Connect) | On the PS4 |
 |---|---|---|
-| Splinter Cell (GOG) | `C:\GOG Games\Tom Clancys Splinter Cell` | `/data/WindowsGames/Tom Clancys Splinter Cell` |
+| Splinter Cell | `...\games\Tom Clancy's Splinter Cell` | `/data/WindowsGames/Tom Clancy's Splinter Cell` |
+| Pandora Tomorrow | `...\games\Splinter Cell Pandora Tomorrow` | `/data/WindowsGames/Splinter Cell Pandora Tomorrow` |
+| Chaos Theory | `...\games\Splinter Cell Chaos Theory` | `/data/WindowsGames/Splinter Cell Chaos Theory` |
+| Double Agent | `...\games\Splinter Cell Double Agent` | `/data/WindowsGames/Splinter Cell Double Agent` |
 | Conviction | `...\games\Splinter Cell Conviction` | `/data/WindowsGames/Splinter Cell Conviction` |
 | Blacklist | `...\games\Splinter Cell - Blacklist` | `/data/WindowsGames/Splinter Cell - Blacklist` |
 
-Inside Windows, this folder shows up as `C:\Games`.
+The folder name on the PS4 can be anything. Inside Windows, `/data/WindowsGames` shows up as `C:\Games`.
 
 ### Step 3: Add the game
 
@@ -56,19 +56,22 @@ Start **orbis-win perf** and choose **Add game**:
 2. Pick the program. The most likely one is at the top; installers and uninstallers are at the bottom.
 3. Choose the settings and confirm.
 
-The app writes the game's profile and sets up its Windows prefix from a template. You don't need a Linux PC for this anymore.
+The app writes the game's profile and sets up its Windows prefix from a template. You don't need a Linux PC for this.
 
 **Known games get a tuned preset automatically,** with their controls, settings and fixes:
 
 | Program | Game |
 |---|---|
-| `SplinterCell.exe` | Splinter Cell (2002) |
+| `SplinterCell.exe` | Splinter Cell (2002), also with the EnhancedSC mod |
+| `SplinterCell2.exe` | Splinter Cell: Pandora Tomorrow |
+| `splintercell3.exe` | Splinter Cell: Chaos Theory |
+| `SplinterCell4.exe` | Splinter Cell: Double Agent (in `SCDA-Offline\System`) |
 | `Conviction_game.exe` | Splinter Cell: Conviction |
 | `Blacklist_game.exe` | Splinter Cell: Blacklist |
 
 Every other game gets the same performance defaults the Splinter Cells use: DXVK, async rendering and the native 32-bit CPU path.
 
-**Fixes switch:** for known games the app puts tested DLLs next to the game's program, and keeps your originals as `*.orbis-win-backup`. Turn the switch off to put your originals back.
+**Fixes switch:** for known games the app puts tested files next to the game's program every time the game starts, and keeps any original of yours as `*.orbis-win-backup`. Some games also get a few settings in their own ini files (for example the controller in Pandora Tomorrow), and Blacklist gets Microsoft's `d3dx9_43.dll` and `d3dcompiler_43.dll` unpacked from the DirectX cabinets in its own `redist` folder. Turn the switch off to put your originals back.
 
 ### Step 4: Play
 
@@ -87,6 +90,16 @@ Pick the game and press Play. The first start of a game takes longer.
   - L1 back to wall, R1 quick inventory, R3 scope, L3 rate of fire.
   - D-pad up/down walk faster/slower, d-pad left/right gadgets.
   - Options inventory and menu, Create quicksave.
+- **EnhancedSC** (the community mod for Splinter Cell) works too. It isn't included: install it into your Splinter Cell folder yourself. The app answers its check for a newer Visual C++ runtime.
+- **Pandora Tomorrow, Chaos Theory and Double Agent** run at 1920x1080 with [ThirteenAG's WidescreenFix](https://github.com/ThirteenAG/WidescreenFixesPack).
+- **Pandora Tomorrow:** the pad is read as a joystick, and the on-screen hints show pad buttons:
+  - Sticks move and look, Cross jump, Circle crouch, Square interact, Triangle scope.
+  - L1/R1 gadgets, L2/R2 alt fire/fire, L3 reset camera, R3 reload, d-pad zoom and vision modes.
+  - Share OPSAT; Share+Square rate of fire, Share+Triangle hold breath, Share+Options quick save.
+  - Options menu, touchpad click whistle.
+- **Chaos Theory:** the pad works as the original Xbox controller the game's console layout is made for. The PC menus have no "back" button on the pad: Options sends Escape.
+- **Double Agent:** the pad works as an Xbox 360 controller.
+- **Double Agent** runs with the game's simple shaders: with the full ones, the water surface in the first mission is drawn wrong on the PS4. Its sound goes through [DSOAL](https://github.com/kcat/dsoal) and OpenAL Soft.
 - **Conviction and Blacklist:** the controller works as an Xbox 360 pad. The touchpad moves the mouse, and R3 is the right mouse button.
 - **Conviction** starts with keyboard and mouse. Open the game's settings once with the touchpad as a mouse and switch to the controller. If the game freezes at that moment, restart it and switch again.
 
@@ -104,23 +117,31 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
 
 - Short hitches the first time a new area or effect appears (shader compiles). They don't repeat.
 - Shutting down or restarting the PS4 after playing can hang; then you have to pull the plug.
+- Conviction still starts new profiles with the controller off (see Game notes).
+- Double Agent always uses its simple shaders (see Game notes).
+- Steam versions of the games haven't been tested.
 - Once orbis-win perf has written the Conviction profile, the **official** orbis-win app no longer lists Conviction. The profile turns on Conviction's 4 GB mode with a setting the official app doesn't know. Play Conviction with orbis-win perf or its own app.
 
 ## What's changed compared to official orbis-win
 
 - **Vulkan calls are batched and replayed on a separate thread** (`PW_VK_ASYNC=1` in the profiles), with cheaper paths in winevulkan, ntdll and libvulkan for 32-bit games.
 - **Adaptive flip:** vsync when a frame is ready in time, otherwise flip immediately, so there's no hard 30 FPS cap.
-- **Launcher:** Add game (template prefix, presets per known game, the Fixes switch), Home screen tiles with Steam art, the `WINE_LARGE_ADDRESS_AWARE` profile setting (Conviction's 4 GB mode without patching the exe), mouse wheel bindings, and the update check points at this fork.
-- **Game fixes** (built into the app): per-game proxy DLL with crash, controller and hang fixes for Conviction and Blacklist, and a tuned DXVK 2.6.2. Splinter Cell (2002) uses DXVK's Direct3D 8.
+- **Wine fixes:**
+  - Older 32-bit games without the no-execute flag (Chaos Theory, Double Agent) no longer run the console's executable memory out, which caused lost sound and voices, failed saves, black rendering and crashes (`PW_PS4_FORCE_EXEC=0` in their presets).
+  - Blacklist's video player no longer crashes at cutscenes.
+  - A game asking for its folder in another spelling (`c:\games\...`) finds it.
+- **Launcher:** Add game (template prefix, presets per known game, the Fixes switch), Home screen tiles with Steam art, the `WINE_LARGE_ADDRESS_AWARE` profile setting (Conviction's 4 GB mode without patching the exe), mouse wheel bindings, and the update check points at this fork. Game fixes can now also set ini values, registry values in the prefix, and unpack DLLs from a game's own redistributable cabinets.
+- **Ubisoft Connect:** offline stand-ins for `uplay_r1.dll`, `ubiorbitapi_r2.dll` and Pandora Tomorrow's `upc_r2_loader.dll`, with local savegames.
+- **Game fixes** (built into the app): a per-game proxy DLL with crash, controller and hang fixes for Conviction and Blacklist; orbispad, which presents the PS4 pad as the pad each older game expects; ThirteenAG's WidescreenFix; DSOAL for Double Agent; and a tuned DXVK 2.6.2. Splinter Cell (2002) uses DXVK's Direct3D 8.
 
 ## Thanks
 
-Big thanks to [plastikman](https://github.com/plastikman) for creating [orbis-win](https://github.com/plastikman/orbis-win) and bringing Wine to the PS4. This build would not exist without that work. Thanks also to [mpereiraesaa](https://github.com/mpereiraesaa) for [prospero-win](https://github.com/mpereiraesaa/prospero-win), the PS5 Windows runtime that orbis-win is built on. Further work on Wine for PS4 now happens in [OrbisDesk](https://github.com/jl-casella/OrbisDesk).
+Big thanks to [plastikman](https://github.com/plastikman) for creating [orbis-win](https://github.com/plastikman/orbis-win) and bringing Wine to the PS4. This build would not exist without that work. Thanks also to [mpereiraesaa](https://github.com/mpereiraesaa) for [prospero-win](https://github.com/mpereiraesaa/prospero-win), the PS5 Windows runtime that orbis-win is built on. Further work on Wine for PS4 now happens in [OrbisDesk](https://github.com/jl-casella/OrbisDesk), whose Ubisoft launcher stand-ins the ones here are based on.
 
-Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/doitsujin/dxvk) and [Mesa](https://www.mesa3d.org/) projects.
+Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/doitsujin/dxvk) and [Mesa](https://www.mesa3d.org/) projects, to [ThirteenAG](https://github.com/ThirteenAG) for the WidescreenFixesPack and Ultimate ASI Loader, to [kcat](https://github.com/kcat) for DSOAL and OpenAL Soft, and to Stuart Caie for libmspack.
 
 ## Source and license
 
-orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release) (presets in [src/perf-release](src/perf-release)). Third-party licences are listed in `THIRD-PARTY-NOTICES.txt` in the package.
+orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release) (presets in [src/perf-release](src/perf-release), the game add-ons in [src/game-addons](src/game-addons)). Third-party licences are listed in `THIRD-PARTY-NOTICES.txt` in the package.
 
 This is not an official orbis-win release. Please report problems here, not to the orbis-win developers.

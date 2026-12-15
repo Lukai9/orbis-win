@@ -125,6 +125,10 @@ for f in "$ROOT"/src/native/pw_videoout_ps4.c "$ROOT"/src/native/pw_pad_ps4.c \
   $CC $CFL -c "$f" -o "$OBJ/ps4_$(basename "$f" .c).o"
 done
 $CC $CFL -c "$ROOT/src/native/pw_netctl_ps4.c" -o "$OBJ/ps4_pw_netctl_ps4.o"
+# libmspack (LGPL 2.1): the cabinet reader behind src/pw_redist.c, built without the warning flags.
+for m in system cabd mszipd lzxd qtmd; do
+  $CC $CFL -w -I"$PW/third_party/libmspack" -c "$PW/third_party/libmspack/$m.c" -o "$OBJ/mspack_$m.o"
+done
 
 say "link"
 # ⚠ DO NOT LINK AGAINST ntdll. The title resolves Wine's entry points at RUNTIME
