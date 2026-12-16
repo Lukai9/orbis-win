@@ -196,8 +196,17 @@ int main(int argc, char **argv)
 {
     int result = 0;
     diagnose_libkernel();
-    uint32_t handle = sceKernelLoadStartModule(
-        "/app0/sce_module/relocated_wine_app.prx", 0, NULL, 0, NULL, &result);
+    uint32_t handle = 0x80000000u;
+#ifdef PW_DEV_PRX
+    /* Test builds: a launcher module copied to the data folder over FTP runs instead of the
+     * package's, so a change needs no new package. Delete the file to go back. */
+    handle = sceKernelLoadStartModule(PW_DEV_PRX, 0, NULL, 0, NULL, &result);
+    sceKernelDebugOutText(0, handle & 0x80000000u ? "relocwine: no dev PRX, using the package's\n"
+                                                  : "relocwine: dev PRX loaded from the data folder\n");
+    if (handle & 0x80000000u) result = 0;
+#endif
+    if (handle & 0x80000000u)
+        handle = sceKernelLoadStartModule("/app0/sce_module/relocated_wine_app.prx", 0, NULL, 0, NULL, &result);
     if (handle & 0x80000000u) {
         char line[128];
         snprintf(line, sizeof(line),

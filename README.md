@@ -1,6 +1,6 @@
 # orbis-win perf
 
-An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4. It runs Windows PC games from a plain game folder. You add a game in the app, pick its program and press Play. Since 1.2.0 all six PC Splinter Cells run: *Splinter Cell*, *Pandora Tomorrow*, *Chaos Theory*, *Double Agent*, *Conviction* and *Blacklist*, including the Ubisoft Connect versions. It installs as its own app, next to the official orbis-win.
+An unofficial performance build of [orbis-win](https://github.com/plastikman/orbis-win) for PS4. It runs Windows PC games from a plain game folder. You add a game in the app, pick its program and press Play. Since 1.2.0 all six PC Splinter Cells run: *Splinter Cell*, *Pandora Tomorrow*, *Chaos Theory*, *Double Agent*, *Conviction* and *Blacklist*, including the Ubisoft Connect versions. 1.3.0 brings a redesigned launcher and experimental frame generation. It installs as its own app, next to the official orbis-win.
 
 Tested on a PS4 Pro with GoldHEN.
 
@@ -31,7 +31,7 @@ One file from the [Releases](https://github.com/Lukai9/orbis-win/releases) page:
 
 ### Step 1: Install the app
 
-Copy the `.pkg` to the PS4 and install it with GoldHEN's Package Installer. Updating from 1.0.x or 1.1.x? Just install over it. Your games and saves in `/data` stay where they are.
+Copy the `.pkg` to the PS4 and install it with GoldHEN's Package Installer. Updating from an earlier version? Just install over it. Your games and saves in `/data` stay where they are.
 
 ### Step 2: Copy the game folder
 
@@ -77,7 +77,14 @@ Every other game gets the same performance defaults the Splinter Cells use: DXVK
 
 Pick the game and press Play. The first start of a game takes longer.
 
-**Home screen tiles:** you can put any added game on the PS4 Home screen as its own tile, with Steam artwork and a loading screen, and start it from there. A small tile helper does the setup. You can remove it in Settings.
+**Home screen tiles:** you can put any added game on the PS4 Home screen as its own tile, with box art and a loading screen, and start it from there. A small tile helper does the setup. You can remove it in Settings.
+
+**Game art:** the app fetches each game's art from the LaunchBox Games Database (Steam if it finds nothing there). To pick other art, open the game's quick menu and choose **Change art**: you can choose the tile and the background picture and crop, fit or stretch them.
+
+**Settings > Display:**
+
+- **Frame generation** (experimental, off by default): makes a picture between every two frames, so a game at 30 FPS is shown at 60. Motion looks smoother, but there is some ghosting around the character when the camera turns, and it looks best where the game holds 30 FPS. While it's on, every picture waits for vsync.
+- **Overlay:** the FPS counter in the top left corner.
 
 **If a game doesn't start:** in Settings, turn the log on and type your PC's address as the log server, or look in `/data/prospero-win/logs/`. See orbis-win's [Troubleshooting](https://github.com/plastikman/orbis-win/blob/main/docs/INSTALLING-GAMES.md#troubleshooting).
 
@@ -120,6 +127,7 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
 - Conviction still starts new profiles with the controller off (see Game notes).
 - Double Agent always uses its simple shaders (see Game notes).
 - Steam versions of the games haven't been tested.
+- Frame generation (experimental) leaves some ghosting around the character when the camera turns, and motion is less even when the game drops below 30 FPS.
 - Once orbis-win perf has written the Conviction profile, the **official** orbis-win app no longer lists Conviction. The profile turns on Conviction's 4 GB mode with a setting the official app doesn't know. Play Conviction with orbis-win perf or its own app.
 
 ## What's changed compared to official orbis-win
@@ -130,6 +138,8 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
   - Older 32-bit games without the no-execute flag (Chaos Theory, Double Agent) no longer run the console's executable memory out, which caused lost sound and voices, failed saves, black rendering and crashes (`PW_PS4_FORCE_EXEC=0` in their presets).
   - Blacklist's video player no longer crashes at cutscenes.
   - A game asking for its folder in another spelling (`c:\games\...`) finds it.
+- **Frame generation** (experimental): [MihawkGen](https://github.com/mihawk-99/PS5_MihawkGen)'s neural frame generation, built into the Vulkan driver, switched on in Settings.
+- **Launcher (1.3.0 redesign):** big tiles, a quick menu per game, settings in categories, its own on-screen keyboard, the left stick in menus, art from the LaunchBox Games Database with an art editor, a clock and play time per game.
 - **Launcher:** Add game (template prefix, presets per known game, the Fixes switch), Home screen tiles with Steam art, the `WINE_LARGE_ADDRESS_AWARE` profile setting (Conviction's 4 GB mode without patching the exe), mouse wheel bindings, and the update check points at this fork. Game fixes can now also set ini values, registry values in the prefix, and unpack DLLs from a game's own redistributable cabinets.
 - **Ubisoft Connect:** offline stand-ins for `uplay_r1.dll`, `ubiorbitapi_r2.dll` and Pandora Tomorrow's `upc_r2_loader.dll`, with local savegames.
 - **Game fixes** (built into the app): a per-game proxy DLL with crash, controller and hang fixes for Conviction and Blacklist; orbispad, which presents the PS4 pad as the pad each older game expects; ThirteenAG's WidescreenFix; DSOAL for Double Agent; and a tuned DXVK 2.6.2. Splinter Cell (2002) uses DXVK's Direct3D 8.
@@ -138,10 +148,10 @@ Without the fix packs, neither game starts on official orbis-win. The left colum
 
 Big thanks to [plastikman](https://github.com/plastikman) for creating [orbis-win](https://github.com/plastikman/orbis-win) and bringing Wine to the PS4. This build would not exist without that work. Thanks also to [mpereiraesaa](https://github.com/mpereiraesaa) for [prospero-win](https://github.com/mpereiraesaa/prospero-win), the PS5 Windows runtime that orbis-win is built on. Further work on Wine for PS4 now happens in [OrbisDesk](https://github.com/jl-casella/OrbisDesk), whose Ubisoft launcher stand-ins the ones here are based on.
 
-Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/doitsujin/dxvk) and [Mesa](https://www.mesa3d.org/) projects, to [ThirteenAG](https://github.com/ThirteenAG) for the WidescreenFixesPack and Ultimate ASI Loader, to [kcat](https://github.com/kcat) for DSOAL and OpenAL Soft, and to Stuart Caie for libmspack.
+Thanks also to the [Wine](https://www.winehq.org/), [DXVK](https://github.com/doitsujin/dxvk) and [Mesa](https://www.mesa3d.org/) projects, to [ThirteenAG](https://github.com/ThirteenAG) for the WidescreenFixesPack and Ultimate ASI Loader, to [kcat](https://github.com/kcat) for DSOAL and OpenAL Soft, to Stuart Caie for libmspack, to Mihawk for [MihawkGen](https://github.com/mihawk-99/PS5_MihawkGen), to Sean Barrett for the stb libraries, and to the [Inter](https://github.com/rsms/inter) font's authors.
 
 ## Source and license
 
-orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release) (presets in [src/perf-release](src/perf-release), the game add-ons in [src/game-addons](src/game-addons)). Third-party licences are listed in `THIRD-PARTY-NOTICES.txt` in the package.
+orbis-win and Wine are LGPL-2.1-or-later; DXVK is zlib-licensed. MihawkGen is GPL-3.0-or-later, so the Vulkan driver it is linked into (`libvulkan.prx`) is distributed under the GPL 3.0 as a whole. Full source for this build is in this repository: [src/wine-trees](src/wine-trees), [src/mesa-trees](src/mesa-trees), [src/prospero-win-trees](src/prospero-win-trees) and [scripts/perf-release](scripts/perf-release) (presets in [src/perf-release](src/perf-release), the game add-ons in [src/game-addons](src/game-addons)). Third-party licences are listed in `THIRD-PARTY-NOTICES.txt` in the package.
 
 This is not an official orbis-win release. Please report problems here, not to the orbis-win developers.

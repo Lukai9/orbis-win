@@ -22,6 +22,7 @@
 #include <stdint.h>
 #include <sys/stat.h>
 #include <stdio.h>      /* snprintf, for the stack-size note below */
+#include "pw_framegen.h" /* frame generation (wine/ps5/pw_framegen.cpp), off unless PW_FRAMEGEN=2..4 */
 
 extern int wsi_orbis_cursor_update(const uint32_t *argb, uint32_t width, uint32_t height,
                                   int32_t x, int32_t y, uint32_t screen_width, uint32_t screen_height);
@@ -90,12 +91,16 @@ VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInstance instan
      * anything calls, and vkCreateInstance -- where the driver reads its
      * environment -- comes through it. */
     pw_radv_load_env();
-    return vk_icdGetInstanceProcAddr(instance, name);
+    /* As on PS5 (wine/ps5/pw_vulkan_radv.c): device lookups come back through
+     * our vkGetDeviceProcAddr, and both go through frame generation's step,
+     * which returns the driver's own pointer unchanged while it is off. */
+    if (name && !strcmp(name, "vkGetDeviceProcAddr")) return (PFN_vkVoidFunction)vkGetDeviceProcAddr;
+    return pw_framegen_resolve(instance, name, vk_icdGetInstanceProcAddr(instance, name));
 }
 
 VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetDeviceProcAddr(VkDevice device, const char *name)
 {
-    return vk_common_GetDeviceProcAddr(device, name);
+    return pw_framegen_resolve(VK_NULL_HANDLE, name, vk_common_GetDeviceProcAddr(device, name));
 }
 
 /* ⚠ strdup(NULL). RADV calls it during initialisation and this console's libc

@@ -16,6 +16,15 @@ Mesa (RADV, Zink: win/mesa-zink, Vulkan driver)
   Copyright (c) the Mesa authors. MIT license: win/mesa-zink/LICENSES/mesa
   and licenses/MIT.txt.
 
+MihawkGen (frame generation, the Settings > Display > Frame generation option;
+inside libvulkan.prx in sce_module and win/wine/lib/wine/x86_64-unix)
+  Copyright (C) 2026 Mihawk. GNU General Public License 3.0 or later:
+  licenses/GPL-3.0.txt. Because it is linked into libvulkan.prx, that module as a
+  whole is distributed under the GPL 3.0 or later. Source:
+  https://github.com/mihawk-99/PS5_MihawkGen (commit c57232a9; with the orbis-win
+  changes in prospero-win/third_party/mihawkgen and prospero-win/wine/ps5/
+  pw_framegen.cpp in the repository above; Mesa changes in mesa-ps4).
+
 LLVM / llvm-mingw runtime libraries (win/mesa-zink)
   Apache License 2.0 with LLVM exceptions: win/mesa-zink/LICENSES/llvm-mingw.
 
@@ -26,6 +35,16 @@ libmspack (in the launcher: reads the DirectX cabinets a game ships)
   Copyright (c) 2003-2023 Stuart Caie and contributors. GNU Lesser General Public
   License 2.1: licenses/LGPL-2.1.txt. Source: https://github.com/kyz/libmspack
   (prospero-win/third_party/libmspack in the repository above).
+
+stb_truetype, stb_image, stb_image_resize, stb_image_write (in the launcher:
+draws its text, reads and makes tile art)
+  By Sean Barrett and contributors. Public domain (Unlicense) or MIT, at your
+  choice. Source: https://github.com/nothings/stb
+  (prospero-win/third_party/stb in the repository above).
+
+Inter 4.1 (defaults/fonts, the launcher's typeface)
+  Copyright (c) 2016 The Inter Project Authors. SIL Open Font License 1.1:
+  licenses/OFL-1.1-Inter.txt. Source: https://github.com/rsms/inter
 
 orbis-win game add-ons: orbispad (defaults/fixes/sc-*/dinput8.dll + orbispad.ini
 for Pandora Tomorrow, Chaos Theory, Double Agent), the Blacklist proxy

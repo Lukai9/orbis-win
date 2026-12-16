@@ -53,8 +53,26 @@ log=$prx/libvulkan.link.log
 
 echo "== 1. entry points =="
 # (-I native/ is harmless; the PS4 shim no longer needs pw_videoout_tile.h: the title draws linear here.)
-$CC -std=c11 -O2 -Wall -Wextra -Werror -fPIC -I"$mesa_src/include" -I"$pw/native" \
+$CC -std=c11 -O2 -Wall -Wextra -Werror -fPIC -I"$mesa_src/include" -I"$pw/native" -I"$pw/wine/ps5" \
     -c "$root/src/native/pw_vulkan_radv_ps4.c" -o "$work/obj/pw_vulkan_radv_ps4.o"
+
+echo "== 1b. frame generation =="
+# MihawkGen (third_party/mihawkgen) + wine/ps5/pw_framegen.cpp, as tools/link_radv_prx.sh does for PS5,
+# with the bundle's libc++ (headers here, libc++.a/libc++abi.a at link). Off unless PW_FRAMEGEN=2..4.
+framegen=$pw/third_party/mihawkgen
+framegen_objects=""
+for unit in "$framegen"/src/*.cpp "$pw/wine/ps5/pw_framegen.cpp"; do
+    object=$work/obj/framegen_$(basename "$unit" .cpp).o
+    $CC -x c++ -std=c++17 -O2 -fPIC -fno-exceptions -fno-rtti -Wno-missing-field-initializers \
+        -isystem "$oo/include/c++/v1" -include stdlib.h -include "$pw/wine/ps5/pw_framegen_vk.h" \
+        -I"$mesa_src/include" -I"$pw/wine/ps5" -I"$framegen/include" -I"$framegen/src" \
+        -c "$unit" -o "$object" || { echo "   X $(basename "$unit")"; exit 1; }
+    framegen_objects="$framegen_objects $object"
+done
+printf '\t.section .rodata\n\t.balign 16\n\t.globl pw_framegen_network\npw_framegen_network:\n\t.incbin "%s"\n\t.globl pw_framegen_network_end\npw_framegen_network_end:\n' \
+    "$framegen/models/network.fgw" > "$work/obj/pw_framegen_network.S"
+$CC -fPIC -c "$work/obj/pw_framegen_network.S" -o "$work/obj/pw_framegen_network.o"
+framegen_objects="$framegen_objects $work/obj/pw_framegen_network.o"
 
 # ⚠ The module's own environment, so RADV's ORBIS_* switches can be read at
 # all. Each PRX carries a private environment here and this one had none, which
@@ -94,9 +112,9 @@ $CC -shared -Wl,-Bsymbolic -Wl,--eh-frame-hdr -Wl,-soname,libvulkan.prx \
     -Wl,-T,"$work/mesa_optional_zero.ld" -Wl,--warn-unresolved-symbols \
     -o "$prx/libvulkan.shared.elf" \
     "$work/obj/pw_vulkan_radv_ps4.o" "$work/obj/pw_prx_env_ps4.o" "$work/obj/libvulkan_desc.o" \
-    "$work/obj/pw_prx_heap_wrap_ps4.o" \
+    "$work/obj/pw_prx_heap_wrap_ps4.o" $framegen_objects \
     -Wl,--whole-archive "$archive" -Wl,--no-whole-archive \
-    "$zlib" -lSceGnmDriver -lSceVideoOut > "$log" 2>&1 ||
+    "$zlib" "$oo/lib/libc++.a" "$oo/lib/libc++abi.a" -lSceGnmDriver -lSceVideoOut > "$log" 2>&1 ||
     { echo "   X link"; grep -E "error|undefined" "$log" | head -8 | sed 's/^/      /'; exit 1; }
 
 echo "== 5. container =="

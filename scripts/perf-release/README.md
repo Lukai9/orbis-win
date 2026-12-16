@@ -32,3 +32,11 @@ The scripts use the maintainer layout under `~/owsrc`; adjust the paths at the t
 - Wine (`src/wine-trees`, wine-ps5 `c2638deba8`): `PW_DATAFAULT` and `PW_FREERING` (Blacklist's Bink player at cutscenes) and the `PW_PS4_FORCE_EXEC` switch.
 - The leak scan reads its personal patterns from `~/.config/orbis-win/leak-patterns.txt` (outside the repository).
 - The sources of the add-on DLLs in `src/game-addons`, and their licences in `src/perf-release/licenses-120`.
+
+## 1.3.0
+
+`release-130.sh` builds the released 1.3.0 package (`LIBVULKAN=` names the libvulkan.prx to ship; default the one `scripts/radv-prx-ps4.sh` just linked). Over 1.2.0:
+
+- the redesigned launcher (`release-launcher.sh` also compiles `pw_settings.c` and `pw_launcher_render.c`), with the Inter font in `defaults/fonts`.
+- frame generation: `scripts/radv-prx-ps4.sh` links MihawkGen and `pw_framegen.cpp` into libvulkan.prx; `src/native/pw_vulkan_radv_ps4.c` routes the instance and device entry points through it. The same libvulkan.prx goes into `sce_module` and `win/wine/lib/wine/x86_64-unix`.
+- `src/reloc-wine-app/stub.c`: with `-DPW_DEV_PRX=<path>` (test builds only) the eboot loads a launcher module from the data folder first. The release eboot is built without it and is unchanged.
